@@ -406,7 +406,9 @@ These are stored sizes. The experiments rebuild each dense matrix, so speed and 
 - **Fixed step budget.** HadNet runs exactly 2000 steps; several fits were still improving.
 - **Bug check numbers.** Its perplexities were printed, not saved, so they are not quoted.
 
-## Open questions and next steps (ranked)
+## Open questions (not pursued)
+
+The project was closed in December 2026; none of these were run.
 
 1. **Does the learning-rate fix hold across all 20 matrices of blocks 2–11, and does it change perplexity at r = 128 and 256?** Not run. Choose the learning rate from the calibration loss only, never from test perplexity.
 2. **A principled fit under a full weighting.** Is there an exact way to fit the Hadamard form under a non-diagonal weighting, the way whitening solves it for SVD? A diagonal weighting folds into the factors exactly (5.4). For a full G, Sᵀ(X ∘ Y) ≠ (SᵀX) ∘ Y, so the problem does not reduce to a plain fit of SᵀA. Alternating weighted least squares on one factor pair at a time is a candidate: each subproblem is linear.
@@ -414,6 +416,12 @@ These are stored sizes. The experiments rebuild each dense matrix, so speed and 
 4. **Spectrum of SᵀA.** Measure it and test whether Prop 3.5 computed on SᵀA predicts when weighted HadNet beats whitened SVD.
 5. **Blocks 3–8.** Give them more storage than blocks 2 and 9–11.
 6. **Calibration and retraining.** Recompute the Gram matrices from the partly compressed model, and add a short fine-tune.
+
+### An unexplored extension
+
+- **The spectrum is not the whole story.** Plain SVD's error depends only on the singular values. HadNet's error is unchanged by row and column permutations and diagonal scalings, but not by general orthogonal rotations. So two matrices with the same spectrum can favour different methods, and Prop 3.5 gives only a necessary condition for HadNet to win. Untested; a suggested check: fit A = (W₁H₁) ∘ (W₂H₂) at r = 2, then AQ for a random orthogonal Q. The singular values are equal, and the HadNet error should be ≈ 0 against clearly positive.
+- **A basis-dependent lower bound.** `hadnet_fit` returns its best factors, the start included, so the fitted error is at most the `svd_init` error. That bounds the gain over SVD(2r) from below, for a given basis, complementing Prop 3.5's spectral upper bound.
+- **A weighted Prop 3.5** follows directly from the same rank argument, with σᵢ(SᵀA) in place of σᵢ(A).
 
 ## Reproduction
 

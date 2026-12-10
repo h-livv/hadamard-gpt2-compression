@@ -1,5 +1,9 @@
 # Hadamard decomposition against truncated SVD, at equal storage
 
+**Status: archived (December 2026). Not maintained.**
+
+Conclusion: at equal storage, which method wins depends on the shape of the target's spectrum (SVD on steep spectra, HadNet on flat ones, per the paper's Prop 3.5); activation-aware fitting is the largest single effect; and the best usable model (whitened SVD, perplexity 29.3 against 25.17 uncompressed) saves only 6.3% of stored size, so neither method is a practical compression route for GPT-2's MLPs.
+
 At equal storage, is the Hadamard decomposition of Panchal, Sahoo and Behera ([*Neurocomputing* 699 (2026) 134372](https://doi.org/10.1016/j.neucom.2026.134372)) a better way to compress a weight matrix than truncated SVD, and what decides the answer? An independent study, not affiliated with the authors. The full write-up is [`docs/REPORT.md`](docs/REPORT.md).
 
 Hadamard at rank r stores 2r(m + n) numbers, as SVD does at rank 2r, so every comparison here pits HadNet(r) against SVD(2r). GPT-2 small scores a WikiText-2 perplexity of 25.17 uncompressed.
@@ -34,3 +38,5 @@ python experiments/plot.py                      # every figure
 ```
 
 Each script writes to `results/stageN/`, and `plot.py` writes to `figures/stageN/`. The shared code is in `src/`, and every check is in `tests/checks.py`.
+
+License: MIT (see [`LICENSE`](LICENSE)).
